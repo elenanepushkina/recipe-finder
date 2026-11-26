@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Что приготовить? — Подбор рецептов</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Что приготовить?</h1>
+      <p>Отметьте продукты из холодильника, чтобы подобрать подходящие блюда</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="fridge" aria-labelledby="fridge-title">
+      <div class="section-header">
+        <h2 id="fridge-title">Мой холодильник</h2>
+        <button type="button" id="reset-btn" class="btn-secondary">Сбросить выбор</button>
+      </div>
+
+      <div id="ingredients-list" class="ingredients-grid"></div>
+    </section>
+
+    <section class="filters" aria-label="Фильтры рецептов">
+      <div class="filter-group" id="meal-filters">
+        <label><input type="radio" name="meal" value="all" checked> Все</label>
+        <label><input type="radio" name="meal" value="breakfast"> Завтрак</label>
+        <label><input type="radio" name="meal" value="lunch"> Обед</label>
+        <label><input type="radio" name="meal" value="dinner"> Ужин</label>
+      </div>
+
+      <div class="filter-toggles">
+        <label class="checkbox-label">
+          <input type="checkbox" id="fast-only"> До 20 минут
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="favorites-only"> Только избранное
+        </label>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="section-header">
+        <h2 id="results-title">Подходящие блюда</h2>
+        <span id="recipes-count" class="count-badge"></span>
+      </div>
+
+      <div id="recipes-grid" class="recipes-grid"></div>
+    </section>
+  </main>
+
+  <div id="recipe-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Закрыть">&times;</button>
+      <!-- Сюда render.js вставит детали выбранного рецепта -->
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
