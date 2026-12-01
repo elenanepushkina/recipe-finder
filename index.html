@@ -8,58 +8,79 @@
 </head>
 <body>
   <header class="header">
-    <div class="container">
-      <h1>Что приготовить?</h1>
-      <p>Отметьте продукты из холодильника, чтобы подобрать подходящие блюда</p>
+    <div class="container header-inner">
+      <a href="#home" class="logo" data-tab="home">Что приготовить?</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <button type="button" class="nav-btn active" data-tab="home">Главная</button>
+        <button type="button" class="nav-btn" data-tab="favorites">Избранное</button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container main-content">
+    <div id="view-home" class="home-layout">
+      <aside class="panel fridge-panel" aria-labelledby="fridge-title">
+        <h2 id="fridge-title" class="panel-title">Что у вас есть? <span aria-hidden="true">🥕</span></h2>
 
-    <section class="fridge" aria-labelledby="fridge-title">
-      <div class="section-header">
-        <h2 id="fridge-title">Мой холодильник</h2>
-        <button type="button" id="reset-btn" class="btn-secondary">Сбросить выбор</button>
-      </div>
+        <div id="categories-list" class="categories-tabs" role="tablist"></div>
 
-      <div id="ingredients-list" class="ingredients-grid"></div>
-    </section>
+        <div id="ingredients-list" class="ingredients-grid"></div>
 
-    <section class="filters" aria-label="Фильтры рецептов">
-      <div class="filter-group" id="meal-filters">
-        <label><input type="radio" name="meal" value="all" checked> Все</label>
-        <label><input type="radio" name="meal" value="breakfast"> Завтрак</label>
-        <label><input type="radio" name="meal" value="lunch"> Обед</label>
-        <label><input type="radio" name="meal" value="dinner"> Ужин</label>
-      </div>
+        <button type="button" id="reset-btn" class="btn-outline btn-full">Сбросить всё</button>
+      </aside>
 
-      <div class="filter-toggles">
-        <label class="checkbox-label">
-          <input type="checkbox" id="fast-only"> До 20 минут
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" id="favorites-only"> Только избранное
-        </label>
-      </div>
-    </section>
+      <section class="recipes-section" aria-labelledby="results-title">
+        <div class="section-heading">
+          <h2 id="results-title" class="section-title">Возможные блюда <span aria-hidden="true">🍲</span></h2>
+        </div>
 
-    <section class="results" aria-labelledby="results-title">
-      <div class="section-header">
-        <h2 id="results-title">Подходящие блюда</h2>
-        <span id="recipes-count" class="count-badge"></span>
-      </div>
+        <div id="recipes-grid" class="recipes-grid"></div>
+      </section>
 
-      <div id="recipes-grid" class="recipes-grid"></div>
+      <aside class="sidebar-right">
+        <section class="panel filters-panel" aria-labelledby="filters-title">
+          <h2 id="filters-title" class="panel-title">Фильтры</h2>
+
+          <div class="filter-block" id="meal-filters">
+            <h3 class="filter-subtitle">Приём пищи</h3>
+            <label class="custom-checkbox">
+              <input type="checkbox" name="meal" value="breakfast">
+              <span class="checkmark"></span>
+              <span>Завтрак</span>
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" name="meal" value="lunch">
+              <span class="checkmark"></span>
+              <span>Обед</span>
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" name="meal" value="dinner">
+              <span class="checkmark"></span>
+              <span>Ужин</span>
+            </label>
+          </div>
+
+          <div class="filter-block">
+            <h3 class="filter-subtitle">Время приготовления</h3>
+            <label class="custom-checkbox">
+              <input type="checkbox" id="fast-only">
+              <span class="checkmark"></span>
+              <span>До 20 минут</span>
+            </label>
+          </div>
+        </section>
+
+        <section id="favorites-widget" class="panel favorites-widget" role="button" tabindex="0" aria-label="Перейти в избранное">
+          <h2 class="panel-title">Избранное <span aria-hidden="true">🍅</span></h2>
+          <div id="favorites-preview-list" class="favorites-preview-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="view-favorites" class="favorites-page hidden" aria-label="Избранные рецепты">
+      <div id="favorites-grid" class="recipes-grid recipes-grid--wide"></div>
     </section>
   </main>
-
-  <div id="recipe-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Закрыть">&times;</button>
-      <!-- Сюда render.js вставит детали выбранного рецепта -->
-      <div id="modal-body"></div>
-    </div>
-  </div>
 
   <script type="module" src="js/main.js"></script>
 </body>
