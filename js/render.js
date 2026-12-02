@@ -110,9 +110,40 @@ function createRecipeCard(recipe) {
 
 export function renderRecipes(recipesList, container) {
   container.innerHTML = '';
-
   recipesList.forEach(function (recipe) {
     const card = createRecipeCard(recipe);
     container.appendChild(card);
+  });
+}
+
+export function renderCategories(categories, activeCategory, container) {
+  container.innerHTML = '';
+  categories.forEach(function (category) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.classList.add('category-btn');
+    button.textContent = category.name;
+    button.dataset.category = category.id;
+
+    if (category.id === activeCategory) {
+      button.classList.add('active');
+    }
+    container.appendChild(button);
+  });
+}
+
+export function renderIngredients(ingredients, selectedIds, container) {
+  container.innerHTML = '';
+  ingredients.forEach(function (item) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.classList.add('ingredient-btn');
+    button.textContent = `${item.emoji} ${item.name}`;
+    button.dataset.ingredient = item.id;
+
+    if (selectedIds.includes(item.id)) {
+      button.classList.add('active');
+    }
+    container.appendChild(button);
   });
 }

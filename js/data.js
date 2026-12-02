@@ -4,12 +4,12 @@ export const categories = [
 ];
 
 export const ingredients = [
-  { id: 'potato', name: 'Картофель', category: 'vegetables' },
-  { id: 'carrot', name: 'Морковь', category: 'vegetables' },
-  { id: 'onion', name: 'Лук', category: 'vegetables' },
-  { id: 'eggs', name: 'Яйца', category: 'dairy' },
-  { id: 'cheese', name: 'Сыр', category: 'dairy' },
-  { id: 'milk', name: 'Молоко', category: 'dairy' },
+  { id: 'potato', name: 'Картофель', emoji: '🥔', category: 'vegetables' },
+  { id: 'carrot', name: 'Морковь', emoji: '🥕', category: 'vegetables' },
+  { id: 'onion', name: 'Лук', emoji: '🧅', category: 'vegetables' },
+  { id: 'eggs', name: 'Яйца', emoji: '🥚', category: 'dairy' },
+  { id: 'cheese', name: 'Сыр', emoji: '🧀', category: 'dairy' },
+  { id: 'milk', name: 'Молоко', emoji: '🥛', category: 'dairy' },
 ];
 
 export const recipes = [
